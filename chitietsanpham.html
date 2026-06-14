@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Humi Home - Chi tiết Sản phẩm</title>
+    <link href="assets/css/style.css?v=1781459348648" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <script>tailwind.config = tailwindThemeConfig;</script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <!-- TopNavBar -->
+    <header>
+        <!-- TopNavBar -->
+        <nav
+            class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30">
+            <div
+                class="max-w-[1280px] mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+                <!-- Brand Logo -->
+                <a class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary dark:text-inverse-primary tracking-tight flex items-center gap-2"
+                    href="#">
+                    <img alt="Humi Home Logo" class="w-auto object-contain h-12 md:h-16" src="images/logo.png" />
+                </a>
+                <!-- Desktop Navigation -->
+                <ul class="hidden md:flex gap-8 items-center font-label-md text-lg">
+                    <li
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                        <a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                            href="#">Trang chủ</a></li>
+                    <li
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                        <a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary pb-1 opacity-80 scale-95 transition-all"
+                            href="#">Sản phẩm</a></li>
+                    <li
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                        <a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                            href="#">Về chúng tôi</a></li>
+                    <li
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                        <a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                            href="#">Dịch vụ</a></li>
+                    <li
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                        <a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                            href="#">Liên hệ</a></li>
+                </ul>
+                <!-- Actions -->
+                <div class="flex items-center gap-4 text-primary dark:text-inverse-primary relative">
+                    <button aria-label="Search" class="hover:opacity-80 transition-opacity" id="search-btn"
+                        onclick="toggleDropdown('search-dropdown')">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                    <button aria-label="shopping_cart" class="hover:opacity-80 transition-opacity" id="cart-btn"
+                        onclick="toggleDropdown('cart-dropdown')">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </button>
+                    <button aria-label="person" class="hover:opacity-80 transition-opacity hidden md:block"
+                        id="user-btn" onclick="toggleDropdown('user-dropdown')">
+                        <span class="material-symbols-outlined">person</span>
+                    </button>
+                    <button aria-label="Menu" class="md:hidden hover:opacity-80 transition-opacity"
+                        onclick="toggleMobileMenu()">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <!-- Search Dropdown -->
+                    <div id="search-dropdown"
+                        class="absolute top-12 right-0 mt-2 w-72 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-4 hidden transition-opacity duration-300">
+                        <div
+                            class="flex items-center bg-surface-container-low rounded-full px-3 py-2 border border-outline-variant/50 focus-within:border-primary">
+                            <span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+                            <input type="text" placeholder="Tìm kiếm sản phẩm..."
+                                class="bg-transparent border-none outline-none w-full text-body-md font-body-md text-on-surface" />
+                        </div>
+                    </div>
+
+                    <!-- Cart Dropdown -->
+                    <div id="cart-dropdown"
+                        class="absolute top-12 right-0 mt-2 w-80 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-4 hidden transition-opacity duration-300">
+                        <h4
+                            class="font-headline-md text-headline-md mb-4 text-on-surface border-b border-outline-variant/30 pb-2">
+                            Giỏ hàng</h4>
+                        <div class="flex flex-col items-center justify-center py-6 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-4xl mb-2">production_quantity_limits</span>
+                            <p class="font-body-md text-body-md">Giỏ hàng của bạn đang trống</p>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-on-primary font-label-md py-2 rounded-lg mt-2 hover:bg-secondary transition-colors">Tiếp
+                            tục mua sắm</button>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div id="user-dropdown"
+                        class="absolute top-12 right-0 mt-2 w-48 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-2 hidden transition-opacity duration-300">
+                        <ul class="flex flex-col text-on-surface font-label-md text-label-md">
+                            <li><a href="#"
+                                    class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Đăng
+                                    nhập</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Đăng
+                                    ký</a></li>
+                            <div class="h-px bg-outline-variant/30 my-2"></div>
+                            <li><a href="#"
+                                    class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Tài
+                                    khoản của tôi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Mobile Menu -->
+                <div id="mobile-menu"
+                    class="absolute top-20 left-0 w-full bg-surface border-b border-outline-variant/30 shadow-lg hidden flex-col p-4 z-40">
+                    <ul class="flex flex-col gap-4 font-label-md text-lg text-on-surface">
+                        <li><a class="block text-primary font-bold border-b border-primary/20 pb-2" href="#">Trang
+                                chủ</a>
+                        </li>
+                        <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                                href="#">Sản phẩm</a></li>
+                        <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                                href="#">Về chúng tôi</a></li>
+                        <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                                href="#">Dịch vụ</a></li>
+                        <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                                href="#">Liên hệ</a></li>
+                        <li><a class="block text-on-surface-variant hover:text-primary pb-2" href="#">Đăng nhập / Đăng
+                                ký</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main>
+        <div class="pb-24 pt-12">
+            <div
+                class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter-desktop">
+                <!-- Breadcrumb -->
+                <div
+                    class="col-span-1 md:col-span-12 mb-8 flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+                    <a class="hover:text-primary transition-colors" href="#">Trang chủ</a>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    <a class="hover:text-primary transition-colors" href="#">Sản phẩm</a>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    <span class="text-on-surface">Bàn Ăn Gỗ Sồi Bắc Âu</span>
+                </div>
+                <!-- Product Gallery (Left) -->
+                <div class="col-span-1 md:col-span-7 flex flex-col gap-base">
+                    <!-- Main Image -->
+                    <div
+                        class="w-full aspect-[4/3] md:aspect-square bg-surface-container rounded-lg overflow-hidden relative">
+                        <img alt="Main product view" class="w-full h-full object-cover"
+                            data-alt="A high-end dining table crafted from solid light oak wood, positioned in the center of a minimalist, sunlit dining room. The table features a smooth, matte finish and elegant, slightly tapered legs. The surrounding space includes neutral cream walls and soft linen curtains, creating a serene, modern tactile aesthetic. Professional interior photography, soft natural daylight, emphasizing the wood's natural grain and premium craftsmanship."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB47DoPaMHixDKfvpN-r9yy-66jzc9un4hGgzzcfjXRQVIcMuKi74jIKbxT9km2YDldXOJbu-th7RhDIQxDhcvbU5yNDr3BfIxtRuym9GQcg-M7zFpqLq7QqXJawwIRJdYarxY2AA9r4B4mKqQQnJdD8aEkNN_neg47xy_ZR32yFB2YyaD4s_BpbBsDrvFA8eekY1cjchj_MYyTjSHa43jOwGluEBl-JahQOcGKxWUiRngAdii9WWm2HgK8muNgg_5GFBGomk9Y9Sc">
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 bg-surface/80 backdrop-blur rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm">
+                            <span class="material-symbols-outlined">zoom_in</span>
+                        </button>
+                    </div>
+                    <!-- Thumbnails -->
+                    <div class="flex gap-4 overflow-x-auto gallery-scrollbar pb-2 pt-2">
+                        <button class="w-24 h-24 shrink-0 rounded border-2 border-primary overflow-hidden">
+                            <img alt="Thumbnail 1" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGUnHR_cjvp-GDHR-UZ4t1LOAriioB3cdAn8gd-FujkJR42p2YCjU4WUBNfqQrKJIACEzbJjDYmFuG1Ssk2LavpnVvjna6YI-5qEyhjpvWwvFZchTY8ZFT7-CIxEskk8H-L-Y-GSuPsz0YwSYs6RRdy_SuMI_IRZEOwtfcZI2mLPmpTNlGbday30es3IZn6bhymLivDpfGX_uuAaAmF2OQCR7Fkeyf0K_zjJZX4RKguLYfCYbJ28SMYPWYHxP9zlzrApZYkR3uOto">
+                        </button>
+                        <button
+                            class="w-24 h-24 shrink-0 rounded border border-transparent hover:border-outline-variant overflow-hidden opacity-70 hover:opacity-100 transition-all">
+                            <img alt="Thumbnail 2" class="w-full h-full object-cover"
+                                data-alt="Close-up detail shot of a solid oak dining table surface. The image highlights the natural wood grain, the smooth matte finish, and the precise joinery at the corner. Warm, soft directional lighting emphasizes the tactile quality of the wood. Modern, premium interior design aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP6CU7GEEJkaIl5YmUafzTG7--QXcdSY7R2JbeVfPftjAbcL0A3TyfUhXhE8d2wo0HtyrZWWhe65P44LV-e5QJBZ3IyakfEra3Ox4tx5uuFXchP_JbQOSWYbKJOnrGbRkA60g2HR-IluKkVsb2LX8A4DbNGuokBrmtFg6N0yRD655wWWaaW70YxHVdrJveXKUmWdtLX_SFE28lhcacwiH7qZGd-TLIBnKor33pNbQx6Ro5aaxyF6e_ZDvqODOzKo5LiSMUDluBg6Q">
+                        </button>
+                        <button
+                            class="w-24 h-24 shrink-0 rounded border border-transparent hover:border-outline-variant overflow-hidden opacity-70 hover:opacity-100 transition-all">
+                            <img alt="Thumbnail 3" class="w-full h-full object-cover"
+                                data-alt="A solid oak dining table styled with minimalist ceramic tableware and a simple linen runner. The setting is bright and airy, capturing a serene morning atmosphere. The focus is on the integration of the furniture into a high-end, contemporary living space. Soft shadows, natural light, elegant composition."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVTNHm1ExeB4EUxN02QV29PywlJbHvuHbhjlzRdLKFh2_qogCVD9kIONecuN-idlP89XiwE06aCoDBOQOD-Fr7jRhr0G2IMQjzGPvlduCP4sO-17MHie26zg8MyRjTCoHt9UAsl_InZju2DUI2LzbdM2UpxgASP9tnYElLy26L-rDToCcLW5jLfEie7tCetvFcGfOOqtidpZNXL94Xq5dez4SfxTO0NaRNGCzTUIDx3GdP8WnK0NSgSKbWIC6Jo0ycDvA__iJPBZU">
+                        </button>
+                        <button
+                            class="w-24 h-24 shrink-0 rounded border border-transparent hover:border-outline-variant overflow-hidden opacity-70 hover:opacity-100 transition-all">
+                            <img alt="Thumbnail 4" class="w-full h-full object-cover"
+                                data-alt="Detail shot focusing on the solid oak legs of a premium dining table. The image shows the subtle taper and the sturdy construction against a clean, light hardwood floor. The aesthetic is grounded, calm, and sophisticated, typical of high-end Scandinavian or modern minimalist design."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3iZW3S8ReYjuq9U1efElk7AjcMD4NfRxbb5RXhJsoXcryHR_ptNUwuFE1YpDh70ZCXSmZmif_q-K4b-Um_qgd4tqyHstFHQwEtrI944kaJBb9XVE0U8Vp9Ly6nH87sUfbBBIT0beyXyWa-4yB_rveS95u3aKWDraXS-l-7BFTp5zmVTTuY5qFQMRGMkEw9sSREGPfe3aWZG4lqYCnphUFn6aIYCW2zTLYZoEhxMCKFSRNV1NqimoMpxy3vOp9ZWVld8viUlZ2c8s">
+                        </button>
+                    </div>
+                </div>
+                <!-- Product Details (Right) -->
+                <div class="col-span-1 md:col-span-5 flex flex-col pt-4 md:pt-0">
+                    <div class="border-b border-outline-variant/40 pb-6 mb-6">
+                        <span
+                            class="inline-block px-3 py-1 border border-outline rounded-full text-on-surface-variant font-label-md text-label-md mb-4">Mới
+                            về</span>
+                        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">
+                            Bàn Ăn
+                            Gỗ Sồi Ceras</h1>
+                        <div class="flex items-end gap-4 mb-4">
+                            <p class="font-headline-md text-headline-md text-primary">24.500.000 ₫</p>
+                            <p class="text-on-surface-variant line-through text-sm pb-1">28.000.000 ₫</p>
+                        </div>
+                        <p class="text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                            Chế tác từ 100% gỗ Sồi (Oak) tự nhiên nhập khẩu nguyên khối. Bàn ăn Ceras mang ngôn ngữ
+                            thiết kế
+                            tối giản, đề cao vẻ đẹp nguyên bản của vân gỗ và kỹ thuật mộc truyền thống kết hợp công nghệ
+                            hoàn thiện hiện đại.
+                        </p>
+                    </div>
+                    <!-- Options -->
+                    <div class="mb-8 flex flex-col gap-6">
+                        <!-- Material -->
+                        <div>
+                            <h3
+                                class="font-label-md text-label-md text-on-surface mb-3 uppercase tracking-wider text-xs">
+                                Chất liệu</h3>
+                            <div class="flex gap-3">
+                                <button
+                                    class="px-4 py-2 border-2 border-primary rounded text-primary font-label-md text-label-md bg-surface">
+                                    Gỗ Sồi Tự nhiên
+                                </button>
+                                <button
+                                    class="px-4 py-2 border border-outline-variant rounded text-on-surface-variant font-label-md text-label-md hover:border-outline transition-colors">
+                                    Gỗ Óc Chó (Walnut)
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Size -->
+                        <div>
+                            <h3
+                                class="font-label-md text-label-md text-on-surface mb-3 uppercase tracking-wider text-xs">
+                                Kích thước (D x R x C)</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button
+                                    class="px-4 py-2 border border-outline-variant rounded text-on-surface-variant font-label-md text-label-md hover:border-outline transition-colors text-center">
+                                    1600 x 800 x 750 mm
+                                </button>
+                                <button
+                                    class="px-4 py-2 border-2 border-primary rounded text-primary font-label-md text-label-md bg-surface text-center">
+                                    1800 x 900 x 750 mm
+                                </button>
+                                <button
+                                    class="px-4 py-2 border border-outline-variant rounded text-on-surface-variant font-label-md text-label-md hover:border-outline transition-colors text-center">
+                                    2000 x 900 x 750 mm
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex gap-4 mb-8">
+                        <button
+                            class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-4 rounded hover:bg-tertiary transition-colors flex items-center justify-center gap-2">
+                            Thêm vào giỏ hàng
+                        </button>
+                        <button
+                            class="w-14 h-14 border border-outline-variant rounded flex items-center justify-center text-on-surface hover:border-primary hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined" data-icon="favorite_border">favorite_border</span>
+                        </button>
+                    </div>
+                    <!-- Accordions (Specifications) -->
+                    <div class="border-t border-outline-variant/40">
+                        <details class="group py-4 border-b border-outline-variant/40 cursor-pointer" open="">
+                            <summary
+                                class="flex justify-between items-center font-label-md text-label-md text-on-surface list-none">
+                                Thông số kỹ thuật
+                                <span
+                                    class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                            </summary>
+                            <div class="pt-4 text-on-surface-variant text-sm flex flex-col gap-2">
+                                <div class="flex justify-between"><span class="font-medium text-on-surface">Chất liệu
+                                        chính</span><span class="">Gỗ Sồi (Oak) tự nhiên 100%</span></div>
+                                <div class="flex justify-between"><span class="font-medium text-on-surface">Bề
+                                        mặt</span><span class="">Hoàn thiện dầu dưỡng tự nhiên Rubio</span></div>
+                                <div class="flex justify-between"><span class="font-medium text-on-surface">Độ ẩm
+                                        mộc</span><span class="">&lt; 12%, chống cong vênh</span></div>
+                                <div class="flex justify-between"><span class="font-medium text-on-surface">Tải
+                                        trọng</span><span class="">Lên đến 150kg</span></div>
+                                <div class="flex justify-between"><span class="font-medium text-on-surface">Bảo
+                                        hành</span><span class="">24 tháng cấu trúc</span></div>
+                            </div>
+                        </details>
+                        <details class="group py-4 border-b border-outline-variant/40 cursor-pointer">
+                            <summary
+                                class="flex justify-between items-center font-label-md text-label-md text-on-surface list-none">
+                                Quy trình hoàn thiện
+                                <span
+                                    class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                            </summary>
+                            <div class="pt-4 text-on-surface-variant text-sm leading-relaxed">
+                                Mỗi sản phẩm trải qua 6 bước chà nhám tinh tế bằng tay, trước khi phủ 3 lớp dầu dưỡng tự
+                                nhiên nhập khẩu Bỉ. Quá trình này không chỉ bảo vệ lõi gỗ mà còn giữ lại cảm giác chạm
+                                chân
+                                thực, ấm áp đặc trưng của gỗ tự nhiên cao cấp.
+                            </div>
+                        </details>
+                        <details class="group py-4 border-b border-outline-variant/40 cursor-pointer">
+                            <summary
+                                class="flex justify-between items-center font-label-md text-label-md text-on-surface list-none">
+                                Giao hàng &amp; Lắp đặt
+                                <span
+                                    class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                            </summary>
+                            <div class="pt-4 text-on-surface-variant text-sm">
+                                Miễn phí giao hàng và lắp đặt tại nội thành Hà Nội và TP.HCM. Thời gian giao hàng dự
+                                kiến từ
+                                7-10 ngày làm việc đối với hàng đặt đóng.
+                            </div>
+                        </details>
+                    </div>
+                    <div class="mt-8 p-4 bg-surface-container-low rounded flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary mt-1">verified</span>
+                        <div>
+                            <h4 class="font-label-md text-label-md text-on-surface mb-1">Cam kết từ Humi Home</h4>
+                            <p class="text-sm text-on-surface-variant">Sản phẩm được chế tác thủ công bởi các nghệ nhân
+                                lành
+                                nghề, sử dụng nguồn gỗ bền vững có chứng chỉ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <section class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mt-16 md:mt-24">
+                <div
+                    class="bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-sm border border-outline-variant/30">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">Thông
+                        tin
+                        chi tiết sản phẩm</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div
+                            class="flex flex-col gap-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                            <p class="">
+                                Bàn ăn Ceras là minh chứng cho sự kết hợp hoàn mỹ giữa giá trị thủ công truyền thống và
+                                tư
+                                duy thẩm mỹ hiện đại tại Humi Home. Mỗi chiếc bàn được khởi nguồn từ những khối gỗ Sồi
+                                (Oak)
+                                thượng hạng, được tuyển chọn kỹ lưỡng về độ tuổi và vân gỗ, đảm bảo sự bền bỉ trường tồn
+                                cùng thời gian.
+                            </p>
+                            <p class="">
+                                Thiết kế của Ceras lược bỏ mọi chi tiết rườm rà, tập trung vào việc tôn vinh vẻ đẹp mộc
+                                mạc
+                                nhưng sang trọng của chất liệu tự nhiên. Các góc cạnh được bo tròn tinh tế bởi bàn tay
+                                của
+                                những nghệ nhân lành nghề, mang lại cảm giác an toàn và sự mềm mại cho không gian sống
+                                của
+                                gia đình bạn.
+                            </p>
+                        </div>
+                        <div
+                            class="flex flex-col gap-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                            <p class="">
+                                Chúng tôi áp dụng công nghệ hoàn thiện bằng dầu dưỡng Rubio Monocoat từ Bỉ, không chỉ
+                                giúp
+                                bảo vệ bề mặt gỗ khỏi các tác động của môi trường mà còn giữ trọn vẹn từng thớ gỗ nguyên
+                                bản. Đây là giải pháp xanh, an toàn tuyệt đối cho sức khỏe, phù hợp với triết lý sống
+                                bền
+                                vững mà Humi Home luôn theo đuổi.
+                            </p>
+                            <p class="">
+                                Hơn cả một món đồ nội thất, bàn ăn Ceras là nơi lưu giữ những khoảnh khắc sum vầy ấm áp.
+                                Với
+                                kích thước đa dạng và kiểu dáng vượt thời gian, sản phẩm dễ dàng hòa nhập vào nhiều
+                                phong
+                                cách kiến trúc khác nhau, từ Bắc Âu tối giản đến Indochine thanh lịch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Related Products Section -->
+            <section class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mt-24 md:mt-32">
+                <div class="flex justify-between items-end mb-8 md:mb-12">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">
+                            Sản
+                            phẩm kết hợp</h2>
+                        <p class="text-on-surface-variant font-body-md text-body-md">Hoàn thiện không gian với các thiết
+                            kế
+                            đồng bộ.</p>
+                    </div>
+                    <a class="hidden md:flex items-center gap-2 text-primary font-label-md text-label-md hover:text-tertiary transition-colors"
+                        href="#">
+                        Xem tất cả <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-mobile md:gap-gutter-desktop">
+                    <!-- Product Card 1 -->
+                    <div class="group cursor-pointer flex flex-col">
+                        <div class="relative aspect-square bg-surface-container mb-4 overflow-hidden rounded">
+                            <img alt="Related product"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                                data-alt="A minimalist solid oak dining chair with a woven paper cord seat. The chair stands alone against a plain, soft cream background, highlighted by soft, diffused studio lighting. The design is elegant, functional, and shows high-quality craftsmanship, fitting a premium, serene interior aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuATAYWs-tbw1qTxqUrAGxO9hrAX1Yuh-IgvPmKAuxZAxzi7C374PAzLbN3U7E2-k1JGJEtd2Ca3xoYNSOalB41gSe4Zks4DWwtVjuUrP5S6E9xEZAunhwmDWlK62xpmUHOa78Hhrej6-S8KsZhBVdiRRzzJ1FL8CdyBSLCgSj-To58D_ywoceiEenoatkyPHQB2-lhzGv7x_v88enAT90UifZURUsPhvfMrpcDatukSAlGlNY_up7aPiwMcKSPkIhRoe25U6nyGNnc">
+                            <button
+                                class="absolute top-3 right-3 w-8 h-8 bg-surface/80 backdrop-blur rounded-full flex items-center justify-center text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[18px]">favorite_border</span>
+                            </button>
+                        </div>
+                        <h3
+                            class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">
+                            Ghế Ăn Gỗ Sồi Nari</h3>
+                        <p class="text-on-surface-variant text-sm mt-1 mb-2">Gỗ Sồi / Nệm Vải</p>
+                        <p class="font-label-md text-label-md text-primary mt-auto">3.200.000 ₫</p>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="group cursor-pointer flex flex-col">
+                        <div class="relative aspect-square bg-surface-container mb-4 overflow-hidden rounded">
+                            <img alt="Related product"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                                data-alt="A stylish, minimalist ceramic pendant light hanging above a subtle background. The lamp is a soft matte white, emitting a warm glow. The overall scene is clean, modern, and quiet, emphasizing high-end residential lighting design within a serene, light-mode palette."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOrS2uEGI_kyJiE4kQJXuA3Ab3CA6x7XLScHvtewwsCop-qkGTwUr8UFfsArLcm4-GIXvEkkULTFdYQBMYQ0jP71HfcnHiZwzEI8f4fcp4n3vZpfXx_CK8mpJIDTZywm9xd9pa0uU0ySujRjdpLaa0ImgGuO3etxBvNgmRBlXJ0SsRfm5BEBRwF0xQ-QgwkMyWvQ1cZyApBqb72YmAOCRfio8uMBcmh6yisJY0Y-n2klaP3zo_GUGG2uOA7WydVJicbk-8FEEV1-o">
+                        </div>
+                        <h3
+                            class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">
+                            Đèn Thả Trần Gốm Sứ</h3>
+                        <p class="text-on-surface-variant text-sm mt-1 mb-2">Gốm Sứ Thủ Công</p>
+                        <p class="font-label-md text-label-md text-primary mt-auto">1.850.000 ₫</p>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="group cursor-pointer flex flex-col hidden md:flex">
+                        <div class="relative aspect-square bg-surface-container mb-4 overflow-hidden rounded">
+                            <img alt="Related product"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                                data-alt="A premium solid walnut sideboard cabinet placed against a light neutral wall. The cabinet features clean, handle-less doors and a beautiful, rich wood grain. Minimalist styling items like a single ceramic vase sit on top. The mood is sophisticated, grounded, and luxurious, lit by soft natural daylight."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwQZ5qoBZPSt5I2To9rEDDyt5CRSfuFJaaHl-QuCdDbrU0hwR_ZDnrb8_bPM1jRlwZcDeyllmg5jNivKe6DL7U2Cr-W-3T1MKmhkpuGsndv0ICH2RCQ3GAlNRN5KWdDfxqDP4pYwWUno4cZP1YSCOTf-z01b_xVo4OnrUoq1KIGDauohGQaO9MVJGSvpTJXo6UusaeLxKTwGuddGeB3nAlSmrBnRlEBD4RQjVJS8wTLSLa18dCb7j5Cqo61KiY8r_eu2yqUXr8SkI">
+                        </div>
+                        <h3
+                            class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">
+                            Tủ Sideboard Gỗ Óc Chó</h3>
+                        <p class="text-on-surface-variant text-sm mt-1 mb-2">Gỗ Óc Chó (Walnut)</p>
+                        <p class="font-label-md text-label-md text-primary mt-auto">18.000.000 ₫</p>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="group cursor-pointer flex flex-col hidden md:flex">
+                        <div class="relative aspect-square bg-surface-container mb-4 overflow-hidden rounded">
+                            <img alt="Related product"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                                data-alt="A large, textured neutral rug made of natural wool, laid out on a light hardwood floor. The texture is tactile and inviting, featuring subtle geometric weaves in cream and soft beige tones. The lighting is soft and top-down, highlighting the high-quality material and serene aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSYDvfePhWPBSZ3t52ChwAPYyPNgymSIg-pdAFvzefaGBu5T2nr5lXwectgyn6nqaS4YC0KoHfddrBYCgWu6JILjjiSZbwO2lDjXK81-jR0m9h-qq4nQqaKB2E1D-r4M7or_nfmINL8z3yZktSVNA36Xs1mjZYQiXxX1VF1NpKZI4t4d8usls577dRUAWz6EVQZgKSzfj1jEGxos_EmLV9FbIzHwEyqO862B2OOzl8Ra_bQSBWhc9M51mafBm32J-uLFCqt1blwX4">
+                        </div>
+                        <h3
+                            class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">
+                            Thảm Len Tự Nhiên Kera</h3>
+                        <p class="text-on-surface-variant text-sm mt-1 mb-2">Len Lông Cừu / 160x230cm</p>
+                        <p class="font-label-md text-label-md text-primary mt-auto">8.500.000 ₫</p>
+                    </div>
+                </div>
+                <div class="mt-8 md:hidden">
+                    <a class="flex justify-center items-center gap-2 text-primary font-label-md text-label-md hover:text-tertiary transition-colors w-full border border-primary py-3 rounded"
+                        href="#">
+                        Xem tất cả sản phẩm
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer>
+        <div
+            class="bg-on-background dark:bg-surface-container-lowest w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop">
+            <div
+                class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter-desktop max-w-[1280px] mx-auto text-surface dark:text-on-surface">
+                <!-- Brand & Info -->
+                <div class="md:col-span-4">
+                    <a class="font-headline-md text-headline-md text-surface-container-lowest flex items-center gap-2 mb-6"
+                        href="#">
+                        <img alt="Humi Home Logo" class="w-auto object-contain h-16 md:h-20 rounded-xl px-2 py-1"
+                            src="images/logo.png" />
+                    </a>
+                    <p
+                        class="text-body-md font-body-md text-surface-container-highest/80 dark:text-on-surface-variant mb-6">
+                        Đẳng cấp nội thất gỗ tự nhiên. Chúng tôi tận tâm mang đến không gian sống hoàn hảo, kết hợp giữa
+                        nghệ thuật và công năng.</p>
+                </div>
+                <!-- Liên hệ -->
+                <div class="md:col-span-4">
+                    <h4
+                        class="font-label-md text-label-md text-surface-tint font-bold mb-4 md:mb-6 uppercase tracking-wider">
+                        Liên hệ</h4>
+                    <ul
+                        class="space-y-4 text-body-md font-body-md text-surface-container-highest/80 dark:text-on-surface-variant">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-xl">location_on</span>
+                            <span class="">Showroom: Khu đô thị mới, Quận Cầu Giấy, Hà Nội</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-xl">factory</span>
+                            <span class="">Xưởng sản xuất: Khu công nghiệp Thạch Thất, Hà Nội</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-xl">call</span>
+                            <span class="">Hotline: 0987.654.321</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-xl">mail</span>
+                            <span class="">Email: contact@humihome.vn</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Links -->
+                <div class="md:col-span-4">
+                    <h4
+                        class="font-label-md text-label-md text-surface-tint font-bold mb-4 md:mb-6 uppercase tracking-wider">
+                        Liên kết nhanh</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-3">
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Về
+                                chúng tôi</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Sản
+                                phẩm mới</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Dự
+                                án thi công</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Tin
+                                tức & Blog</a>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Tuyển
+                                dụng</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Chính
+                                sách bảo mật</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Chính
+                                sách bảo hành</a>
+                            <a href="#"
+                                class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Hướng
+                                dẫn mua hàng</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Side Navigation / Contact FABs -->
+            <div
+                class="fixed bottom-base right-base flex flex-col items-end space-y-3 mb-8 mr-4 md:mr-8 z-50 bg-transparent origin-bottom-right">
+                <a aria-label="Zalo"
+                    class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+                    href="#">
+                    <span class="material-symbols-outlined text-[24px] md:text-[28px]">chat</span>
+                </a>
+                <a aria-label="Messenger"
+                    class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+                    href="#">
+                    <span class="material-symbols-outlined text-[24px] md:text-[28px]">chat_bubble</span>
+                </a>
+                <a aria-label="Facebook"
+                    class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+                    href="#">
+                    <span class="material-symbols-outlined text-[24px] md:text-[28px]">public</span>
+                </a>
+                <a aria-label="Hotline"
+                    class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+                    href="#">
+                    <span class="material-symbols-outlined text-[24px] md:text-[28px]">call</span>
+                </a>
+                <button aria-label="Back to top"
+                    class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md mt-2 md:mt-4"
+                    onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span class="material-symbols-outlined text-[24px] md:text-[28px]">arrow_upward</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

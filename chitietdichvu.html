@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dịch vụ Thi công chuyên nghiệp - Humi Home</title>
+    <link href="assets/css/style.css?v=1781459348643" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <script>tailwind.config = tailwindThemeConfig;</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet" />
+        <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <header>
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30">
+        <div
+            class="max-w-[1280px] mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+            <!-- Brand Logo -->
+            <a class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary dark:text-inverse-primary tracking-tight flex items-center gap-2"
+                href="#">
+                <img alt="Humi Home Logo" class="w-auto object-contain h-12 md:h-16" src="images/logo.png" />
+            </a>
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex gap-8 items-center font-label-md text-lg">
+                <li class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"><a
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                        href="#">Trang chủ</a></li>
+                <li class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"><a
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                        href="#">Sản phẩm</a></li>
+                <li class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"><a
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                        href="#">Về chúng tôi</a></li>
+                <li class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"><a
+                        class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary pb-1 opacity-80 scale-95 transition-all"
+                        href="#">Dịch vụ</a></li>
+                <li class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"><a
+                        class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300"
+                        href="#">Liên hệ</a></li>
+            </ul>
+            <!-- Actions -->
+            <div class="flex items-center gap-4 text-primary dark:text-inverse-primary relative">
+                <button aria-label="Search" class="hover:opacity-80 transition-opacity" id="search-btn"
+                    onclick="toggleDropdown('search-dropdown')">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <button aria-label="shopping_cart" class="hover:opacity-80 transition-opacity" id="cart-btn"
+                    onclick="toggleDropdown('cart-dropdown')">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                </button>
+                <button aria-label="person" class="hover:opacity-80 transition-opacity hidden md:block" id="user-btn"
+                    onclick="toggleDropdown('user-dropdown')">
+                    <span class="material-symbols-outlined">person</span>
+                </button>
+                <button aria-label="Menu" class="md:hidden hover:opacity-80 transition-opacity"
+                    onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <!-- Search Dropdown -->
+                <div id="search-dropdown"
+                    class="absolute top-12 right-0 mt-2 w-72 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-4 hidden transition-opacity duration-300">
+                    <div
+                        class="flex items-center bg-surface-container-low rounded-full px-3 py-2 border border-outline-variant/50 focus-within:border-primary">
+                        <span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+                        <input type="text" placeholder="Tìm kiếm sản phẩm..."
+                            class="bg-transparent border-none outline-none w-full text-body-md font-body-md text-on-surface" />
+                    </div>
+                </div>
+
+                <!-- Cart Dropdown -->
+                <div id="cart-dropdown"
+                    class="absolute top-12 right-0 mt-2 w-80 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-4 hidden transition-opacity duration-300">
+                    <h4
+                        class="font-headline-md text-headline-md mb-4 text-on-surface border-b border-outline-variant/30 pb-2">
+                        Giỏ hàng</h4>
+                    <div class="flex flex-col items-center justify-center py-6 text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2">production_quantity_limits</span>
+                        <p class="font-body-md text-body-md">Giỏ hàng của bạn đang trống</p>
+                    </div>
+                    <button
+                        class="w-full bg-primary text-on-primary font-label-md py-2 rounded-lg mt-2 hover:bg-secondary transition-colors">Tiếp
+                        tục mua sắm</button>
+                </div>
+
+                <!-- User Dropdown -->
+                <div id="user-dropdown"
+                    class="absolute top-12 right-0 mt-2 w-48 bg-surface border border-outline-variant/30 shadow-lg rounded-xl p-2 hidden transition-opacity duration-300">
+                    <ul class="flex flex-col text-on-surface font-label-md text-label-md">
+                        <li><a href="#"
+                                class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Đăng
+                                nhập</a></li>
+                        <li><a href="#"
+                                class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Đăng
+                                ký</a></li>
+                        <div class="h-px bg-outline-variant/30 my-2"></div>
+                        <li><a href="#"
+                                class="block px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">Tài
+                                khoản của tôi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu"
+                class="absolute top-20 left-0 w-full bg-surface border-b border-outline-variant/30 shadow-lg hidden flex-col p-4 z-40">
+                <ul class="flex flex-col gap-4 font-label-md text-lg text-on-surface">
+                    <li><a class="block text-primary font-bold border-b border-primary/20 pb-2" href="#">Trang chủ</a>
+                    </li>
+                    <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                            href="#">Sản phẩm</a></li>
+                    <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                            href="#">Về chúng tôi</a></li>
+                    <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                            href="#">Dịch vụ</a></li>
+                    <li><a class="block text-on-surface-variant hover:text-primary pb-2 border-b border-outline-variant/20"
+                            href="#">Liên hệ</a></li>
+                    <li><a class="block text-on-surface-variant hover:text-primary pb-2" href="#">Đăng nhập / Đăng
+                            ký</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </header>
+    <!-- Main Content -->
+    <main>
+<div class="pb-32 md:pb-24">
+        <!-- Hero Section -->
+        <section class="relative h-[480px] md:h-[614px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img alt="A high-end interior construction site showing meticulous craftsmanship."
+                    class="w-full h-full object-cover object-center filter brightness-[0.6]"
+                    data-alt="A high-end interior construction site showing meticulous craftsmanship."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkeU27EUi7uqzcrmnOsZE9c19hFqGejkNb52UPtc052ECh5w8RdJ0JijOFp-C5qNSu3VkWejUs5q48Q8RVk_zTUCQNtMEW3xZ6H52obCGhqDukYfekEDCoAfioleW_QYUaCuNonb-YxrITVuGBF0-Ae7lPKQeW6JtYBi6s4atjXJg0pgPLmNoR8luEuJOHh5fGfVFpMflHbmIao0ac5DZyFujX0q_hS_mDetqCI7p-IeCHAGpqVP3hmmSBRaUeHMzxIDd2a1FmuBs" />
+            </div>
+            <div
+                class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-[1280px] w-full flex flex-col items-center mt-8 md:mt-0">
+                <span
+                    class="font-label-md text-label-md text-primary-fixed-dim uppercase tracking-widest mb-4 inline-block bg-surface/10 px-4 py-2 rounded-full backdrop-blur-sm border border-surface/20">Dịch
+                    vụ cốt lõi</span>
+                <h1
+                    class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-xl md:text-headline-xl text-surface-container-lowest mb-4 md:mb-6 max-w-3xl drop-shadow-lg leading-tight">
+                    Thi Công Nội Thất Chuyên Nghiệp</h1>
+                <p
+                    class="font-body-md text-body-md md:font-body-lg md:text-body-lg text-surface-variant max-w-2xl mx-auto drop-shadow-md">
+                    Kiến tạo không gian sống hoàn mỹ thông qua quy trình thi công tỉ mỉ, vật liệu tự nhiên cao cấp và sự
+                    tận tâm trong từng chi tiết.</p>
+            </div>
+        </section>
+        <!-- Container for Content -->
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mt-16 md:mt-24">
+            <!-- Intro & Commitment -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-gutter-desktop mb-24 md:mb-32 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2
+                        class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface mb-4 md:mb-6">
+                        Cam kết chất lượng từ Humi Home</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-6 md:mb-8 leading-relaxed">Chúng tôi
+                        hiểu rằng mỗi ngôi nhà là một tác phẩm nghệ thuật mang đậm dấu ấn cá nhân. Dịch vụ thi công của
+                        chúng tôi không chỉ đơn thuần là lắp ráp vật liệu, mà là quá trình hiện thực hóa bản vẽ thiết kế
+                        một cách hoàn hảo nhất.</p>
+                    <ul class="space-y-6 md:space-y-4">
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1">verified</span>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-on-surface mb-1">Vật liệu tự nhiên cao cấp
+                                </h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Sử dụng 100% gỗ tự nhiên
+                                    nhập khẩu và vật liệu đạt tiêu chuẩn E0.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1">engineering</span>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-on-surface mb-1">Đội ngũ thợ lành nghề</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Hơn 15 năm kinh nghiệm
+                                    trong lĩnh vực nội thất cao cấp.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1">schedule</span>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-on-surface mb-1">Đúng tiến độ cam kết</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Quy trình quản lý dự án
+                                    chặt chẽ, đảm bảo bàn giao đúng hẹn.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div
+                    class="relative h-[300px] md:h-[500px] rounded-xl overflow-hidden group order-1 lg:order-2 mb-8 lg:mb-0">
+                    <img alt="Close-up of a master carpenter working."
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Close-up of a master carpenter working."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC4FNfdQdjo0OxeNMWi8-Qj8jCI_ZI3Zf6Mz7cZc5tpER-jVPwsLKi24J5YlU8zu6gH0pX89VF_HWvQqpH97NH-5c5F8b_4nPxzjB524ZSzaDJiIJsY1X4JsMwrG3jqTIGDB7c5eaZDqlKnJwUthCp4i0KoQ2FMONjNOfyrGRz0H7w_hfisS0Fl9ZSPTiI_FAhHyGZJBhHjF3vGCe0VpwA3PY2XfJHiEthFNqBA4V-dL3srxeGvM6GdOH2ntE85ugEN1E_HcHZYIs" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex items-end p-4 md:p-8">
+                        <div
+                            class="bg-surface/95 backdrop-blur-md p-4 md:p-6 rounded-lg w-full border border-outline-variant/30">
+                            <p class="font-label-md text-label-md text-primary mb-1 md:mb-2 uppercase tracking-wide">Bảo
+                                hành dài hạn</p>
+                            <p class="font-body-md text-body-md text-on-surface-variant text-sm md:text-base">Bảo hành 5
+                                năm cho các sản phẩm gỗ tự nhiên và bảo trì trọn đời.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Process Bento Grid -->
+            <section class="mb-24 md:mb-32">
+                <div class="text-left md:text-center mb-10 md:mb-16">
+                    <h2
+                        class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
+                        Quy trình thực hiện chuyên nghiệp</h2>
+                    <p
+                        class="font-body-md text-body-md md:font-body-lg md:text-body-lg text-on-surface-variant md:max-w-2xl mx-auto">
+                        Từng bước trong quy trình đều được kiểm soát nghiêm ngặt để đảm bảo chất lượng đầu ra đồng nhất
+                        và hoàn hảo.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 md:auto-rows-[250px]">
+                    <!-- Step 1 -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-outline-variant/30 relative overflow-hidden group md:col-span-2 shadow-sm">
+                        <span
+                            class="font-headline-xl text-headline-xl text-surface-variant/40 absolute top-4 right-6 md:right-8 font-bold">01</span>
+                        <div class="flex flex-col h-full justify-between relative z-10">
+                            <span
+                                class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4">architecture</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Khảo sát &amp; Tư vấn
+                                </h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Kỹ sư sẽ đo đạc thực tế,
+                                    đánh giá hiện trạng và tư vấn giải pháp thi công tối ưu nhất.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div
+                        class="bg-surface-container-low rounded-xl p-6 md:p-8 border border-outline-variant/30 relative overflow-hidden shadow-sm">
+                        <span
+                            class="font-headline-xl text-headline-xl text-surface-variant/40 absolute top-4 right-6 md:right-8 font-bold">02</span>
+                        <div class="flex flex-col h-full justify-between relative z-10">
+                            <span
+                                class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4">receipt_long</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Báo giá &amp; Hợp
+                                    đồng</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Lập bảng dự toán chi tiết
+                                    từng hạng mục và ký kết hợp đồng.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div
+                        class="bg-primary text-on-primary rounded-xl p-6 md:p-8 relative overflow-hidden md:row-span-2 shadow-lg">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary-container to-primary z-0"></div>
+                        <span
+                            class="font-headline-xl text-headline-xl text-white/20 absolute top-4 right-6 md:right-8 font-bold z-10">03</span>
+                        <div class="flex flex-col h-full justify-center relative z-10 mt-8 md:mt-0">
+                            <span
+                                class="material-symbols-outlined text-on-primary text-4xl md:text-5xl mb-4 md:mb-6">precision_manufacturing</span>
+                            <h3 class="font-headline-lg text-headline-lg text-on-primary mb-3 md:mb-4">Sản xuất tại
+                                xưởng</h3>
+                            <p class="font-body-md text-body-md text-on-primary/90 mb-6">Sử dụng máy móc CNC hiện đại
+                                kết hợp với tay nghề thủ công điêu luyện để chế tác với độ chính xác tuyệt đối.</p>
+                            <ul class="space-y-3 font-label-md text-label-md">
+                                <li class="flex items-center gap-2"><span
+                                        class="material-symbols-outlined text-sm">check_circle</span> Kiểm tra mộc 100%
+                                </li>
+                                <li class="flex items-center gap-2"><span
+                                        class="material-symbols-outlined text-sm">check_circle</span> Sơn hoàn thiện
+                                    tiêu chuẩn</li>
+                                <li class="flex items-center gap-2"><span
+                                        class="material-symbols-outlined text-sm">check_circle</span> Đóng gói cẩn thận
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div
+                        class="bg-surface-container-low rounded-xl p-6 md:p-8 border border-outline-variant/30 relative overflow-hidden shadow-sm">
+                        <span
+                            class="font-headline-xl text-headline-xl text-surface-variant/40 absolute top-4 right-6 md:right-8 font-bold">04</span>
+                        <div class="flex flex-col h-full justify-between relative z-10">
+                            <span
+                                class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4">handyman</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Lắp đặt thực tế</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Vận chuyển an toàn, thi
+                                    công lắp ráp tại công trình đảm bảo vệ sinh.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-outline-variant/30 relative overflow-hidden shadow-sm">
+                        <span
+                            class="font-headline-xl text-headline-xl text-surface-variant/40 absolute top-4 right-6 md:right-8 font-bold">05</span>
+                        <div class="flex flex-col h-full justify-between relative z-10">
+                            <span
+                                class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4">task_alt</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Bàn giao &amp; Bảo
+                                    hành</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Nghiệm thu chi tiết cùng
+                                    khách hàng và kích hoạt bảo hành.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Pricing / Reference -->
+            <section
+                class="mb-24 md:mb-32 bg-surface-container/50 md:bg-surface-container p-4 md:p-16 rounded-2xl md:border border-outline-variant/50">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-4 md:gap-6">
+                    <div class="max-w-2xl">
+                        <h2
+                            class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface mb-3 md:mb-4">
+                            Báo giá tham khảo</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Chi phí thi công thực tế phụ thuộc
+                            vào thiết kế, loại vật liệu và khối lượng cụ thể.</p>
+                    </div>
+                    <button
+                        class="hidden md:flex bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-full hover:bg-primary-container transition-colors items-center gap-2">
+                        Nhận báo giá chi tiết <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Pricing Card 1 -->
+                    <div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl border border-outline-variant/30">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Căn hộ Chung cư</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 md:mb-6 md:h-12">Phong cách
+                            hiện đại, tối giản. Phù hợp diện tích 70 - 100m2.</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="font-body-md text-body-md text-on-surface-variant">Từ</span>
+                            <span class="font-headline-lg text-headline-lg text-primary">250</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant">triệu VNĐ</span>
+                        </div>
+                        <ul
+                            class="space-y-3 font-body-md text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-6">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Gỗ công nghiệp
+                                MDF An Cường</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Phụ kiện Hafele
+                                cơ bản</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Thời gian: 25 -
+                                30 ngày</li>
+                        </ul>
+                    </div>
+                    <!-- Pricing Card 2 (Featured) -->
+                    <div class="bg-surface p-6 md:p-8 rounded-xl border-2 border-primary shadow-md relative">
+                        <div
+                            class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary font-label-md text-label-md px-4 py-1 rounded-full text-xs whitespace-nowrap">
+                            Phổ biến nhất</div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2 mt-2">Nhà phố / Biệt thự</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 md:mb-6 md:h-12">Phong cách Tân
+                            cổ điển, Indochine cao cấp.</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="font-body-md text-body-md text-on-surface-variant">Từ</span>
+                            <span class="font-headline-lg text-headline-lg text-primary">600</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant">triệu VNĐ</span>
+                        </div>
+                        <ul
+                            class="space-y-3 font-body-md text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-6">
+                            <li class="flex items-start gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">check</span> <span>Gỗ tự
+                                    nhiên Sồi / Óc chó nhập khẩu</span></li>
+                            <li class="flex items-start gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">check</span> <span>Phụ
+                                    kiện Blum / Hafele cao cấp</span></li>
+                            <li class="flex items-start gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">check</span> <span>Thời
+                                    gian: 45 - 60 ngày</span></li>
+                        </ul>
+                    </div>
+                    <!-- Pricing Card 3 -->
+                    <div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl border border-outline-variant/30">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Không gian Thương mại</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 md:mb-6 md:h-12">Văn phòng,
+                            Showroom, F&amp;B đòi hỏi tiến độ nhanh.</p>
+                        <div class="flex items-baseline gap-1 mb-6 h-10 items-center">
+                            <span
+                                class="font-label-md text-label-md text-primary bg-primary/10 px-3 py-1 rounded-full">Liên
+                                hệ trực tiếp</span>
+                        </div>
+                        <ul
+                            class="space-y-3 font-body-md text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-6">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Khảo sát chuyên
+                                sâu hiện trạng</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Tối ưu vật liệu
+                                theo ngân sách</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-sm">check</span> Cam kết tiến độ
+                                gắt gao</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+    <!-- Footer -->
+    <footer>
+<div
+        class="bg-on-background dark:bg-surface-container-lowest w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop">
+        <div
+            class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter-desktop max-w-[1280px] mx-auto text-surface dark:text-on-surface">
+            <!-- Brand & Info -->
+            <div class="md:col-span-4">
+                <a class="font-headline-md text-headline-md text-surface-container-lowest flex items-center gap-2 mb-6"
+                    href="#">
+                    <img alt="Humi Home Logo" class="w-auto object-contain h-16 md:h-20 rounded-xl px-2 py-1"
+                        src="images/logo.png" />
+                </a>
+                <p
+                    class="text-body-md font-body-md text-surface-container-highest/80 dark:text-on-surface-variant mb-6">
+                    Đẳng cấp nội thất gỗ tự nhiên. Chúng tôi tận tâm mang đến không gian sống hoàn hảo, kết hợp giữa
+                    nghệ thuật và công năng.</p>
+            </div>
+            <!-- Liên hệ -->
+            <div class="md:col-span-4">
+                <h4
+                    class="font-label-md text-label-md text-surface-tint font-bold mb-4 md:mb-6 uppercase tracking-wider">
+                    Liên hệ</h4>
+                <ul
+                    class="space-y-4 text-body-md font-body-md text-surface-container-highest/80 dark:text-on-surface-variant">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-xl">location_on</span>
+                        <span class="">Showroom: Khu đô thị mới, Quận Cầu Giấy, Hà Nội</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-xl">factory</span>
+                        <span class="">Xưởng sản xuất: Khu công nghiệp Thạch Thất, Hà Nội</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-xl">call</span>
+                        <span class="">Hotline: 0987.654.321</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-xl">mail</span>
+                        <span class="">Email: contact@humihome.vn</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- Links -->
+            <div class="md:col-span-4">
+                <h4
+                    class="font-label-md text-label-md text-surface-tint font-bold mb-4 md:mb-6 uppercase tracking-wider">
+                    Liên kết nhanh</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-3">
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Về
+                            chúng tôi</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Sản
+                            phẩm mới</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Dự
+                            án thi công</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Tin
+                            tức & Blog</a>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Tuyển
+                            dụng</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Chính
+                            sách bảo mật</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Chính
+                            sách bảo hành</a>
+                        <a href="#"
+                            class="text-surface-container-highest/80 hover:text-primary-fixed-dim transition-colors text-body-md font-body-md">Hướng
+                            dẫn mua hàng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Side Navigation / Contact FABs -->
+    <div
+        class="fixed bottom-base right-base flex flex-col items-end space-y-3 mb-8 mr-4 md:mr-8 z-50 bg-transparent origin-bottom-right">
+        <a aria-label="Zalo"
+            class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+            href="#">
+            <span class="material-symbols-outlined text-[24px] md:text-[28px]">chat</span>
+        </a>
+        <a aria-label="Messenger"
+            class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+            href="#">
+            <span class="material-symbols-outlined text-[24px] md:text-[28px]">chat_bubble</span>
+        </a>
+        <a aria-label="Facebook"
+            class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+            href="#">
+            <span class="material-symbols-outlined text-[24px] md:text-[28px]">public</span>
+        </a>
+        <a aria-label="Hotline"
+            class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md"
+            href="#">
+            <span class="material-symbols-outlined text-[24px] md:text-[28px]">call</span>
+        </a>
+        <button aria-label="Back to top"
+            class="bg-secondary text-on-secondary rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:scale-110 hover:shadow-lg transition-transform active:scale-90 shadow-md font-label-md text-label-md mt-2 md:mt-4"
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <span class="material-symbols-outlined text-[24px] md:text-[28px]">arrow_upward</span>
+        </button>
+    </div>
+    </div>
+</footer>
+</body>
+
+</html>
